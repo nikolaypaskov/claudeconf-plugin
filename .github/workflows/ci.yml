@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate-examples:
-    runs-on: ubuntu-latest
+    runs-on: plugin-checks
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
@@ -25,6 +25,7 @@ jobs:
         run: node scripts/validate-examples.mjs
       - name: validate example YAML parses
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ruby
           for f in $(find examples \( -name '*.yml' -o -name '*.yaml' \)); do
             ruby -ryaml -e "YAML.load_file('$f')" && echo "yaml ok: $f"
           done
